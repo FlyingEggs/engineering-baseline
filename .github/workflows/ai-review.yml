@@ -1,0 +1,18 @@
+name: Cline AI PR Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cline Code Review
+        uses: cline/cline-action@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          # 这里需要你在 GitHub 仓库的 Secrets 中配置 DEEPSEEK_API_KEY
+          llm_api_key: ${{ secrets.DEEPSEEK_API_KEY }} 
+          llm_provider: "deepseek"
+          model: "deepseek-flash"
