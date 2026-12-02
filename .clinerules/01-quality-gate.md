@@ -17,3 +17,10 @@
 ## 云端双重审查意识
 本项目启用了 CodeRabbit 和 Greptile 作为云端门禁。
 你在本地修改代码时，必须提前模拟 Greptile 的全局视角：**如果修改了公共函数、接口或数据结构，请主动检查所有调用方和依赖方，确保不会造成跨文件的逻辑断裂。**
+
+## Python 实现质量硬规则
+1. 类型提示：禁止 typing.List/Dict/Optional，必须用 list/dict/X | None。
+2. 数据建模：内部模型用 @dataclass(frozen=True, slots=True)；仅外部输入用 Pydantic 且 strict=True。
+3. 资源管理：禁止手写 acquire/release 配对，必须用 @contextmanager 或 with。
+4. 测试写法：结构相似的测试必须用 @pytest.mark.parametrize；共享 setup 必须抽 fixture。
+5. 分支逻辑：多字段分发优先用 match/case，禁止 3 层以上 if/elif 嵌套。
