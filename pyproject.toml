@@ -1,0 +1,67 @@
+[project]
+name = "my-python-project"
+version = "0.1.0"
+description = "Generated from engineering-baseline"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+    "pytest>=8.2.0",
+    "pytest-cov>=5.0.0",
+    "import-linter>=2.0",
+    "mutmut>=2.4.5"
+]
+
+# ==========================================
+# 1. Ruff (极速 Lint 与格式化)
+# ==========================================
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+# 开启常用规则：E/W(PEP8), F(Pyflakes), I(Isort), C90(复杂度), PL(代码异味)
+select = ["E", "W", "F", "I", "C90", "PL"]
+ignore = ["E501"] # 忽略行超长报错，交给格式化处理
+
+# ==========================================
+# 2. Mypy (类型检查)
+# ==========================================
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true # 强制所有函数必须有类型注解
+check_untyped_defs = true
+ignore_missing_imports = true
+
+# ==========================================
+# 3. Pytest (测试与覆盖率)
+# ==========================================
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --cov=src --cov-report=term-missing --cov-fail-under=80"
+# 强制覆盖率必须达到 80% 以上，否则 CI 失败
+
+# ==========================================
+# 4. Import-Linter (架构防腐层)
+# ==========================================
+[tool.importlinter]
+root_packages = ["src"]
+
+[[tool.importlinter.contracts]]
+name = "API 不能直接调用数据库模型"
+type = "forbidden"
+source_modules = ["src.api"]
+forbidden_modules = ["src.models"]
+
+# ==========================================
+# 5. Mutmut (变异测试)
+# ==========================================
+[tool.mutmut]
+paths_to_mutate = "src/"
+tests_dir = "tests/"
