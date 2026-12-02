@@ -24,3 +24,7 @@
 3. 资源管理：禁止手写 acquire/release 配对，必须用 @contextmanager 或 with。
 4. 测试写法：结构相似的测试必须用 @pytest.mark.parametrize；共享 setup 必须抽 fixture。
 5. 分支逻辑：多字段分发优先用 match/case，禁止 3 层以上 if/elif 嵌套。
+
+## 强制规格先行 (HARD-GATE)
+在任何涉及新增文件或跨文件修改的任务中，你**必须**先输出一份符合 `templates/task-card.md` 的「开发任务卡」。
+在我明确回复“批准”之前，**严禁**写任何业务代码。如果你擅自扩大修改范围，视为任务失败。
