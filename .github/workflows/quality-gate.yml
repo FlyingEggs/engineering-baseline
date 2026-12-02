@@ -33,5 +33,9 @@ jobs:
       - name: Type check
         run: uv run mypy .
 
+      # ⬇️ 新增：架构防腐层检查 ⬇️
+      - name: Architecture Check (import-linter)
+        run: uv run lint-imports
+
       - name: Test with coverage
         run: uv run pytest --cov=src --cov-report=term-missing --cov-fail-under=80
